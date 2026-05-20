@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz cumpleaños mi amor 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+    overflow-y:auto;
+
+    padding:40px 20px;
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+
+    background:
+    linear-gradient(rgba(255,192,203,.25),rgba(255,192,203,.25)),
+    url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1600&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+}
+
+/* TARJETA */
+
+.card{
+
+    width:100%;
+    max-width:950px;
+
+    background:rgba(255,255,255,0.15);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    border-radius:35px;
+
+    padding:45px 30px;
+
+    text-align:center;
+
+    box-shadow:0 10px 40px rgba(0,0,0,.2);
+
+    animation:fadeUp 1s ease;
+
+}
+
+/* TITULO */
+
+h1{
+
+    font-size:3.2rem;
+
+    color:white;
+
+    margin-bottom:25px;
+
+    font-weight:700;
+
+    text-shadow:0 5px 20px rgba(0,0,0,.25);
+
+}
+
+/* MENSAJE */
+
+.mensaje{
+
+    color:white;
+
+    line-height:2;
+
+    font-size:1.08rem;
+
+    max-width:760px;
+
+    margin:auto;
+
+    margin-bottom:40px;
+
+    text-shadow:0 3px 10px rgba(0,0,0,.15);
+
+    text-align:center;
+
+}
+
+/* CARRUSEL */
+
+.carousel-container{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    margin-top:25px;
+
+}
+
+.carousel{
+
+    position:relative;
+
+    width:100%;
+    max-width:520px;
+
+}
+
+/* IMAGENES */
+
+.carousel img{
+
+    width:100%;
+
+    height:650px;
+
+    object-fit:contain;
+
+    display:none;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,0.93);
+
+    padding:18px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.25),
+    0 0 15px rgba(255,255,255,.2);
+
+    animation:fade .8s ease;
+
+}
+
+/* ESPACIO EXTRA PARA PNG */
+
+.carousel img[src$=".png"]{
+
+    padding:35px;
+
+    background:rgba(255,255,255,.97);
+
+}
+
+/* FOTO ACTIVA */
+
+.carousel img.active{
+
+    display:block;
+
+}
+
+/* BOTONES DEL CARRUSEL */
+
+.controls{
+
+    margin-top:22px;
+
+}
+
+.controls button{
+
+    width:50px;
+    height:50px;
+
+    border:none;
+
+    border-radius:50%;
+
+    margin:0 8px;
+
+    cursor:pointer;
+
+    background:white;
+
+    color:#ff4f81;
+
+    font-size:1.2rem;
+
+    transition:0.3s;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+}
+
+.controls button:hover{
+
+    transform:scale(1.1);
+
+}
+
+/* BOTON CARTITA */
+
+.lirio-btn{
+
+    margin-top:35px;
+
+    border:none;
+
+    padding:16px 34px;
+
+    border-radius:60px;
+
+    background:rgba(255,255,255,0.18);
+
+    backdrop-filter:blur(10px);
+
+    color:white;
+
+    font-size:1rem;
+
+    font-weight:500;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    border:1px solid rgba(255,255,255,.25);
+
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+
+}
+
+.lirio-btn:hover{
+
+    transform:translateY(-4px) scale(1.03);
+
+    background:rgba(255,255,255,0.25);
+
+}
+
+/* OVERLAY */
+
+.overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.55);
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.4s;
+
+    z-index:999;
+
+}
+
+.overlay.active{
+
+    opacity:1;
+
+    pointer-events:all;
+
+}
+
+/* POPUP */
+
+.popup{
+
+    position:fixed;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%) scale(0);
+
+    width:90%;
+    max-width:430px;
+
+    max-height:90vh;
+
+    overflow-y:auto;
+
+    background:white;
+
+    border-radius:30px;
+
+    padding:30px;
+
+    text-align:center;
+
+    z-index:1000;
+
+    transition:0.5s;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+
+}
+
+.popup.active{
+
+    transform:translate(-50%,-50%) scale(1);
+
+}
+
+.popup::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.popup::-webkit-scrollbar-thumb{
+
+    background:#ff9fbc;
+    border-radius:20px;
+
+}
+
+.popup h2{
+
+    color:#ff4f81;
+
+    margin-bottom:12px;
+
+    font-size:2rem;
+
+}
+
+.popup p{
+
+    color:#666;
+
+    line-height:1.9;
+
+    margin-top:12px;
+
+}
+
+/* CORAZON */
+
+.mini-heart{
+
+    font-size:2.5rem;
+
+    margin:10px 0 15px 0;
+
+    animation:latido 1.5s infinite;
+
+}
+
+/* CAJITA */
+
+.razones{
+
+    margin-top:20px;
+
+    background:rgba(255,192,203,.15);
+
+    padding:18px;
+
+    border-radius:20px;
+
+}
+
+.razones h3{
+
+    color:#ff4f81;
+
+    margin-bottom:12px;
+
+}
+
+.razones ul{
+
+    list-style:none;
+
+}
+
+.razones li{
+
+    margin:10px 0;
+
+    color:#666;
+
+    font-size:.98rem;
+
+}
+
+/* BOTON CERRAR */
+
+.close{
+
+    margin-top:20px;
+
+    border:none;
+
+    background:#ff4f81;
+
+    color:white;
+
+    padding:12px 22px;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+    transition:.3s;
+
+}
+
+.close:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* FOOTER */
+
+.footer{
+
+    margin-top:35px;
+
+    color:white;
+
+    font-size:.95rem;
+
+    opacity:.9;
+
+}
+
+/* ANIMACIONES */
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes latido{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.12);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    h1{
+
+        font-size:2.3rem;
+
+    }
+
+    .mensaje{
+
+        font-size:.98rem;
+        line-height:1.9;
+
+    }
+
+    .carousel{
+
+        max-width:100%;
+
+    }
+
+    .carousel img{
+
+        height:500px;
+
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>🎂 Feliz cumpleaños mi amor 💖</h1>
+
+    <p class="mensaje">
+
+        Hoy es un día demasiado bonito porque nació la mujercita más linda de todo el mundo mundial. 💗
+
+        <br><br>
+
+        Gracias por llegar a mi vida y por convertirte en la razón de tantas sonrisas, de tantos momentos felices y de tantos sentimientos bonitos que jamás pensé sentir tan fuerte. Desde que llegaste, todo se siente diferente, más bonito, más especial… porque tú tienes esa manera única de iluminar mis días con tan solo una sonrisa, una palabra, una mirada o incluso con tu simple existencia.
+
+        <br><br>
+
+        No tienes idea de lo mucho que significas para mí, mi amor. Eres esa personita que logró hacerme sentir amado, tranquilo, feliz y completo. Cada momento contigo se queda guardado en mi corazón de una manera tan especial que ni las palabras alcanzan para explicar lo mucho que te amo.
+
+        <br><br>
+
+        Hoy solo deseo que seas muy feliz, porque te mereces todo lo bonito de este mundo y mucho más. Deseo que cumplas cada uno de tus sueños, que nunca te falten motivos para sonreír y que siempre recuerdes lo increíble y valiosa que eres.
+
+        <br><br>
+
+        Y aunque este año tampoco lo pudimos pasar juntos, yo sé que muy pronto estaremos abrazaditos celebrando cada cumpleaños, cada momento especial y haciendo muchísimas cosas lindas juntitos. 💗 Porque contigo sueño una vida llena de recuerdos bonitos, risas, abrazos, salidas, desveladas hablando y muchos momentos donde podamos mirarnos y sentirnos felices de tenernos el uno al otro.
+
+        <br><br>
+
+        Gracias por existir, gracias por ser tú y gracias por dejarme amarte. Feliz cumpleaños mi princecita hermosa, el amor de mi vida. 🎂💐💗
+
+    </p>
+
+    <!-- CARRUSEL -->
+
+    <div class="carousel-container">
+
+        <div class="carousel">
+
+            <img src="foto 1.jpeg" class="active">
+            <img src="foto 2.png">
+            <img src="foto 3.jpeg">
+            <img src="foto 4.png">
+            <img src="foto 5.jpeg">
+
+        </div>
+
+    </div>
+
+    <!-- BOTONES -->
+
+    <div class="controls">
+
+        <button onclick="prevSlide()">❮</button>
+        <button onclick="nextSlide()">❯</button>
+
+    </div>
+
+    <!-- BOTON -->
+
+    <button class="lirio-btn" onclick="abrirPopup()">
+
+        💌 Una cartita para ti
+
+    </button>
+
+    <div class="footer">
+
+        Hecho con muchísimo amor para ti 💌
+
+    </div>
+
+</div>
+
+<!-- OVERLAY -->
+
+<div class="overlay" id="overlay"></div>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+
+    <h2>Para ti mi amor 💖</h2>
+
+    <div class="mini-heart">🫶</div>
+
+    <p>
+
+        Gracias por llegar a mi vida y hacerla muchísimo más bonita.
+        Contigo aprendí que los pequeños momentos son los que más se quedan en el corazón.
+        Amo cada risa contigo, cada desvelo, cada llamada y cada momento que compartimos. ✨
+
+        <br><br>
+
+        Espero seguir creando recuerdos hermosos contigo porque sinceramente eres una de las mejores cosas que me han pasado.
+        Y aunque hoy no pueda darte el mundo entero,
+        quiero que al menos tengas este pequeño pedacito de mi corazón. 💕
+
+    </p>
+
+    <div class="razones">
+
+        <h3>5 cosas que amo de ti 🌸</h3>
+
+        <ul>
+
+            <li>Tu sonrisa hermosa 😍</li>
+            <li>Tus ojitos lindos ✨</li>
+            <li>La manera en que me haces sentir amado 💖</li>
+            <li>Lo feliz que soy contigo 🌙</li>
+            <li>Simplemente tú 🫶</li>
+
+        </ul>
+
+    </div>
+
+    <button class="close" onclick="cerrarPopup()">
+
+        Te amo 💌
+
+    </button>
+
+</div>
+
+<script>
+
+/* CARRUSEL */
+
+const slides = document.querySelectorAll(".carousel img");
+
+let index = 0;
+
+function showSlide(i){
+
+    slides.forEach(slide=>{
+
+        slide.classList.remove("active");
+
+    });
+
+    slides[i].classList.add("active");
+
+}
+
+function nextSlide(){
+
+    index++;
+
+    if(index >= slides.length){
+
+        index = 0;
+
+    }
+
+    showSlide(index);
+
+}
+
+function prevSlide(){
+
+    index--;
+
+    if(index < 0){
+
+        index = slides.length - 1;
+
+    }
+
+    showSlide(index);
+
+}
+
+/* AUTO */
+
+setInterval(nextSlide,4000);
+
+/* POPUP */
+
+const popup = document.getElementById("popup");
+
+const overlay = document.getElementById("overlay");
+
+function abrirPopup(){
+
+    popup.classList.add("active");
+
+    overlay.classList.add("active");
+
+}
+
+function cerrarPopup(){
+
+    popup.classList.remove("active");
+
+    overlay.classList.remove("active");
+
+}
+
+/* CERRAR AFUERA */
+
+overlay.addEventListener("click",()=>{
+
+    cerrarPopup();
+
+});
+
+</script>
+
+</body>
+</html>
